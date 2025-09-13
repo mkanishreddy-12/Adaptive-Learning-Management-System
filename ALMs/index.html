@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduAdapt - Intelligent Learning Companion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --primary-dark: #2c3e50;
+            --secondary: #ff6b6b;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --success: #28a745;
+            --warning: #ffc107;
+            --info: #17a2b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--light);
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-outline {
+            border: 2px solid white;
+            color: white;
+            background: transparent;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.9rem;
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 2rem 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 2rem;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 2rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background-color: #e3f2fd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        /* Assessment Styles */
+        .assessment-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .question {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .question-text {
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .options {
+            display: grid;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .option:hover {
+            background-color: #f8f9fa;
+        }
+
+        .option input {
+            margin-right: 10px;
+        }
+
+        /* Analytics */
+        .chart-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            height: 400px;
+        }
+
+        /* File Upload */
+        .upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            background-color: #f8f9fa;
+            transition: border-color 0.3s;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        /* Recommendations */
+        .recommendation-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .recommendation-info {
+            flex: 1;
+        }
+
+        .recommendation-actions {
+            margin-left: 1rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background-color: var(--success);
+            border-radius: 4px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 2rem 0 1rem;
+            margin-top: 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            color: white;
+        }
+        
+        .social-link:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin: 1rem 0;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="logo-text">EduAdapt</div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active" data-tab="dashboard">Dashboard</a></li>
+                        <li><a href="#" data-tab="content">Content</a></li>
+                        <li><a href="#" data-tab="assessments">Assessments</a></li>
+                        <li><a href="#" data-tab="analytics">Analytics</a></li>
+                        <li><a href="#" data-tab="recommendations">Recommendations</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline">Login</button>
+                    <button class="btn btn-primary">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <!-- Dashboard Tab -->
+            <div class="tab-content active" id="dashboard">
+                <div class="hero">
+                    <h1>Personalized Learning For Every Student</h1>
+                    <p>EduAdapt is an intelligent learning companion that personalizes educational content, generates assessments, and tracks progress to optimize each student's learning journey.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary">Get Started Free</button>
+                        <button class="btn btn-outline">Watch Demo</button>
+                    </div>
+                </div>
+
+                <div class="features">
+                    <div class="section-title">
+                        <h2>Smart Learning Features</h2>
+                        <p>Our adaptive platform uses AI to create personalized educational experiences for each student</p>
+                    </div>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-file-upload"></i></div>
+                            <h3>Document Processing</h3>
+                            <p>Upload PDFs, textbooks, and study materials. Our system processes and organizes content for optimal learning.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-tasks"></i></div>
+                            <h3>Automated Assessments</h3>
+                            <p>Generate customized quizzes and tests with multiple question formats based on learning progress.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                            <h3>Performance Analytics</h3>
+                            <p>Track progress with detailed analytics and visualizations that highlight strengths and areas for improvement.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
+                            <h3>Personalized Recommendations</h3>
+                            <p>Receive tailored study recommendations based on individual learning patterns and performance.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Tab -->
+            <div class="tab-content" id="content">
+                <div class="section-title">
+                    <h2>Upload Educational Content</h2>
+                    <p>Add PDFs, text documents, or other educational materials to your learning resources</p>
+                </div>
+
+                <div class="upload-area">
+                    <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <p>Drag and drop your files here or click to browse</p>
+                    <input type="file" id="file-upload" multiple accept=".pdf,.txt,.doc,.docx" style="display: none;">
+                    <button class="btn btn-primary" onclick="document.getElementById('file-upload').click()">Browse Files</button>
+                </div>
+
+                <div class="assessment-container">
+                    <h3>Uploaded Files</h3>
+                    <div id="uploaded-files-list">
+                        <p>No files uploaded yet. Upload some educational content to get started.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assessments Tab -->
+            <div class="tab-content" id="assessments">
+                <div class="section-title">
+                    <h2>Assessment Generator</h2>
+                    <p>Take a customized assessment based on your learning progress</p>
+                </div>
+
+                <div class="assessment-container">
+                    <div id="assessment-intro">
+                        <h3>Mathematics Assessment</h3>
+                        <p>This assessment contains 5 questions focused on algebra and calculus concepts you've been studying.</p>
+                        <p>Estimated time: 10-15 minutes</p>
+                        <button class="btn btn-primary" id="start-assessment">Start Assessment</button>
+                    </div>
+
+                    <div id="assessment-questions" style="display: none;">
+                        <div class="question">
+                            <div class="question-text">1. What is the solution to the equation: 3x + 5 = 17?</div>
+                            <div class="options">
+                                <label class="option"><input type="radio" name="q1" value="a"> x = 3</label>
+                                <label class="option"><input type="radio" name="q1" value="b"> x = 4</label>
+                                <label class="option"><input type="radio" name="q1" value="c"> x = 5</label>
+                                <label class="option"><input type="radio" name="q1" value="d"> x = 6</label>
+                            </div>
+                        </div>
+
+                        <div class="question">
+                            <div class="question-text">2. What is the derivative of f(x) = 4x³ + 2x² - 5x + 3?</div>
+                            <div class="options">
+                                <label class="option"><input type="radio" name="q2" value="a"> 12x² + 4x - 5</label>
+                                <label class="option"><input type="radio" name="q2" value="b"> 12x² + 4x + 5</label>
+                                <label class="option"><input type="radio" name="q2" value="c"> 4x² + 2x - 5</label>
+                                <label class="option"><input type="radio" name="q2" value="d"> 12x² + 2x - 5</label>
+                            </div>
+                        </div>
+
+                        <div class="question">
+                            <div class="question-text">3. Solve the quadratic equation: x² - 5x + 6 = 0</div>
+                            <div class="options">
+                                <label class="option"><input type="radio" name="q3" value="a"> x = 2, x = 3</label>
+                                <label class="option"><input type="radio" name="q3" value="b"> x = -2, x = -3</label>
+                                <label class="option"><input type="radio" name="q3" value="c"> x = 1, x = 6</label>
+                                <label class="option"><input type="radio" name="q3" value="d"> x = -1, x = -6</label>
+                            </div>
+                        </div>
+
+                        <div class="question">
+                            <div class="question-text">4. What is the limit of (x² - 4)/(x - 2) as x approaches 2?</div>
+                            <div class="options">
+                                <label class="option"><input type="radio" name="q4" value="a"> 0</label>
+                                <label class="option"><input type="radio" name="q4" value="b"> 2</label>
+                                <label class="option"><input type="radio" name="q4" value="c"> 4</label>
+                                <label class="option"><input type="radio" name="q4" value="d"> Undefined</label>
+                            </div>
+                        </div>
+
+                        <div class="question">
+                            <div class="question-text">5. Which of the following is a solution to the system of equations: 2x + y = 5 and x - y = 1?</div>
+                            <div class="options">
+                                <label class="option"><input type="radio" name="q5" value="a"> x = 1, y = 3</label>
+                                <label class="option"><input type="radio" name="q5" value="b"> x = 2, y = 1</label>
+                                <label class="option"><input type="radio" name="q5" value="c"> x = 3, y = -1</label>
+                                <label class="option"><input type="radio" name="q5" value="d"> x = 0, y = 5</label>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" id="submit-assessment">Submit Answers</button>
+                    </div>
+
+                    <div id="assessment-results" style="display: none;">
+                        <h3>Assessment Results</h3>
+                        <p>Your score: <span id="score">0</span>/5 (<span id="percentage">0%</span>)</p>
+                        <div class="progress-bar">
+                            <div class="progress" id="score-progress" style="width: 0%"></div>
+                        </div>
+                        <div id="feedback"></div>
+                        <button class="btn btn-primary" id="retake-assessment">Try Another Assessment</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div class="tab-content" id="analytics">
+                <div class="section-title">
+                    <h2>Performance Analytics</h2>
+                    <p>Track your learning progress and performance metrics</p>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+
+                <div class="assessment-container">
+                    <h3>Study Statistics</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                        <div style="text-align: center; padding: 1rem; background-color: #e8f4f8; border-radius: 8px;">
+                            <div style="font-size: 2rem; color: var(--primary);">12</div>
+                            <div>Hours Studied</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background-color: #e8f6f3; border-radius: 8px;">
+                            <div style="font-size: 2rem; color: var(--success);">8</div>
+                            <div>Assessments Completed</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background-color: #fef9e7; border-radius: 8px;">
+                            <div style="font-size: 2rem; color: var(--warning);">84%</div>
+                            <div>Average Score</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background-color: #fae5e5; border-radius: 8px;">
+                            <div style="font-size: 2rem; color: var(--secondary);">3</div>
+                            <div>Topics to Review</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations Tab -->
+            <div class="tab-content" id="recommendations">
+                <div class="section-title">
+                    <h2>Personalized Recommendations</h2>
+                    <p>Content suggestions based on your learning patterns and performance</p>
+                </div>
+
+                <div class="recommendation-card">
+                    <div class="recommendation-info">
+                        <h3>Advanced Calculus Concepts</h3>
+                        <p>Based on your performance in recent assessments, we recommend focusing on calculus fundamentals.</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 65%"></div>
+                        </div>
+                        <p>Recommended because: You scored 65% on calculus questions</p>
+                    </div>
+                    <div class="recommendation-actions">
+                        <button class="btn btn-primary btn-sm">Study Now</button>
+                    </div>
+                </div>
+
+                <div class="recommendation-card">
+                    <div class="recommendation-info">
+                        <h3>Algebra Problem Solving</h3>
+                        <p>Practice solving complex algebraic equations to improve your problem-solving speed.</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 78%"></div>
+                        </div>
+                        <p>Recommended because: You answered 78% of algebra questions correctly</p>
+                    </div>
+                    <div class="recommendation-actions">
+                        <button class="btn btn-primary btn-sm">Study Now</button>
+                    </div>
+                </div>
+
+                <div class="recommendation-card">
+                    <div class="recommendation-info">
+                        <h3>Geometry Fundamentals</h3>
+                        <p>Review geometric principles and theorems to strengthen your understanding.</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 85%"></div>
+                        </div>
+                        <p>Recommended because: You scored 85% on geometry questions</p>
+                    </div>
+                    <div class="recommendation-actions">
+                        <button class="btn btn-primary btn-sm">Study Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>EduAdapt</h3>
+                    <p>Intelligent learning companion that personalizes education for every student.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Features</h3>
+                    <ul>
+                        <li><a href="#">Document Processing</a></li>
+                        <li><a href="#">Assessment Generator</a></li>
+                        <li><a href="#">Performance Analytics</a></li>
+                        <li><a href="#">Personalized Learning</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 EduAdapt. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab navigation
+        document.querySelectorAll('nav a').forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                e.preventDefault();
+                const tabId = tab.getAttribute('data-tab');
+                
+                // Update active tab
+                document.querySelectorAll('nav a').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Show active content
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // File upload functionality
+        const fileUpload = document.getElementById('file-upload');
+        const uploadedFilesList = document.getElementById('uploaded-files-list');
+        
+        fileUpload.addEventListener('change', (e) => {
+            uploadedFilesList.innerHTML = '';
+            
+            if (e.target.files.length === 0) {
+                uploadedFilesList.innerHTML = '<p>No files uploaded yet. Upload some educational content to get started.</p>';
+                return;
+            }
+            
+            const list = document.createElement('ul');
+            list.style.listStyle = 'none';
+            list.style.padding = '0';
+            
+            Array.from(e.target.files).forEach(file => {
+                const listItem = document.createElement('li');
+                listItem.style.padding = '10px';
+                listItem.style.borderBottom = '1px solid #eee';
+                listItem.style.display = 'flex';
+                listItem.style.justifyContent = 'space-between';
+                listItem.style.alignItems = 'center';
+                
+                const fileInfo = document.createElement('div');
+                fileInfo.innerHTML = `
+                    <div style="font-weight: 500;">${file.name}</div>
+                    <div style="font-size: 0.9rem; color: #6c757d;">
+                        ${(file.size / 1024).toFixed(2)} KB • ${file.type}
+                    </div>
+                `;
+                
+                const analyzeBtn = document.createElement('button');
+                analyzeBtn.className = 'btn btn-primary btn-sm';
+                analyzeBtn.textContent = 'Analyze';
+                analyzeBtn.addEventListener('click', () => {
+                    alert(`Analyzing "${file.name}". This would process the document to extract key concepts and learning materials.`);
+                });
+                
+                listItem.appendChild(fileInfo);
+                listItem.appendChild(analyzeBtn);
+                list.appendChild(listItem);
+            });
+            
+            uploadedFilesList.appendChild(list);
+        });
+
+        // Assessment functionality
+        const startBtn = document.getElementById('start-assessment');
+        const submitBtn = document.getElementById('submit-assessment');
+        const retakeBtn = document.getElementById('retake-assessment');
+        const assessmentIntro = document.getElementById('assessment-intro');
+        const assessmentQuestions = document.getElementById('assessment-questions');
+        const assessmentResults = document.getElementById('assessment-results');
+
+        startBtn.addEventListener('click', () => {
+            assessmentIntro.style.display = 'none';
+            assessmentQuestions.style.display = 'block';
+        });
+
+        submitBtn.addEventListener('click', () => {
+            // Calculate score (correct answers: 1-b, 2-a, 3-a, 4-c, 5-b)
+            let score = 0;
+            if (document.querySelector('input[name="q1"]:checked')?.value === 'b') score++;
+            if (document.querySelector('input[name="q2"]:checked')?.value === 'a') score++;
+            if (document.querySelector('input[name="q3"]:checked')?.value === 'a') score++;
+            if (document.querySelector('input[name="q4"]:checked')?.value === 'c') score++;
+            if (document.querySelector('input[name="q5"]:checked')?.value === 'b') score++;
+            
+            const percentage = (score / 5) * 100;
+            
+            // Display results
+            document.getElementById('score').textContent = score;
+            document.getElementById('percentage').textContent = `${percentage}%`;
+            document.getElementById('score-progress').style.width = `${percentage}%`;
+            
+            // Provide feedback
+            const feedback = document.getElementById('feedback');
+            if (percentage >= 80) {
+                feedback.innerHTML = '<p style="color: var(--success);">Excellent work! You have a strong understanding of these concepts.</p>';
+            } else if (percentage >= 60) {
+                feedback.innerHTML = '<p style="color: var(--warning);">Good effort! With a bit more practice, you\'ll master these concepts.</p>';
+            } else {
+                feedback.innerHTML = '<p style="color: var(--secondary);">Keep studying! Review the materials and try again.</p>';
+            }
+            
+            assessmentQuestions.style.display = 'none';
+            assessmentResults.style.display = 'block';
+            
+            // Update analytics chart
+            updateChart(percentage);
+        });
+
+        retakeBtn.addEventListener('click', () => {
+            // Reset form
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+            });
+            
+            assessmentResults.style.display = 'none';
+            assessmentIntro.style.display = 'block';
+        });
+
+        // Analytics chart
+        let performanceChart;
+
+        function updateChart(score) {
+            if (performanceChart) {
+                performanceChart.destroy();
+            }
+            
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            performanceChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'This Week'],
+                    datasets: [{
+                        label: 'Assessment Scores (%)',
+                        data: [65, 72, 68, 79, 76, score],
+                        borderColor: '#4a6fa5',
+                        backgroundColor: 'rgba(74, 111, 165, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize chart with default data
+        document.addEventListener('DOMContentLoaded', function() {
+            updateChart(84);
+        });
+    </script>
+    <!-- Add this inside the <body> just after the header -->
+
+<!-- Login Modal -->
+<div id="loginModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:200; justify-content:center; align-items:center;">
+  <div style="background:white; padding:2rem; border-radius:8px; width:320px; position:relative;">
+    <h2 style="margin-bottom:1rem;">Login</h2>
+    <form id="loginForm">
+      <label for="loginEmail">Email</label><br>
+      <input type="email" id="loginEmail" name="loginEmail" required style="width:100%; padding:0.5rem; margin-bottom:1rem;"><br>
+      <label for="loginPassword">Password</label><br>
+      <input type="password" id="loginPassword" name="loginPassword" required style="width:100%; padding:0.5rem; margin-bottom:1rem;"><br>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+    </form>
+    <button id="closeLogin" style="position:absolute; top:10px; right:10px; background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+  </div>
+</div>
+
+<!-- Signup Modal -->
+<div id="signupModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:200; justify-content:center; align-items:center;">
+  <div style="background:white; padding:2rem; border-radius:8px; width:320px; position:relative;">
+    <h2 style="margin-bottom:1rem;">Sign Up</h2>
+    <form id="signupForm">
+      <label for="signupName">Full Name</label><br>
+      <input type="text" id="signupName" name="signupName" required style="width:100%; padding:0.5rem; margin-bottom:1rem;"><br>
+      <label for="signupEmail">Email</label><br>
+      <input type="email" id="signupEmail" name="signupEmail" required style="width:100%; padding:0.5rem; margin-bottom:1rem;"><br>
+      <label for="signupPassword">Password</label><br>
+      <input type="password" id="signupPassword" name="signupPassword" required minlength="6" style="width:100%; padding:0.5rem; margin-bottom:1rem;"><br>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Sign Up</button>
+    </form>
+    <button id="closeSignup" style="position:absolute; top:10px; right:10px; background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+  </div>
+</div>
+
+<script>
+  // Get modal elements
+  const loginModal = document.getElementById('loginModal');
+  const signupModal = document.getElementById('signupModal');
+
+  // Get buttons
+  const loginBtn = document.querySelector('.auth-buttons .btn-outline');
+  const signupBtn = document.querySelector('.auth-buttons .btn-primary');
+
+  // Get close buttons
+  const closeLoginBtn = document.getElementById('closeLogin');
+  const closeSignupBtn = document.getElementById('closeSignup');
+
+  // Open modals
+  loginBtn.addEventListener('click', () => {
+    loginModal.style.display = 'flex';
+  });
+
+  signupBtn.addEventListener('click', () => {
+    signupModal.style.display = 'flex';
+  });
+
+  // Close modals
+  closeLoginBtn.addEventListener('click', () => {
+    loginModal.style.display = 'none';
+  });
+
+  closeSignupBtn.addEventListener('click', () => {
+    signupModal.style.display = 'none';
+  });
+
+  // Close modals when clicking outside modal content
+  window.addEventListener('click', (e) => {
+    if (e.target === loginModal) {
+      loginModal.style.display = 'none';
+    }
+    if (e.target === signupModal) {
+      signupModal.style.display = 'none';
+    }
+  });
+
+  // Simple form validation and submission simulation
+  document.getElementById('loginForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = e.target.loginEmail.value.trim();
+    const password = e.target.loginPassword.value.trim();
+
+    if (!email || !password) {
+      alert('Please fill in all fields.');
+      return;
+    }
+
+    // Simulate login success
+    alert(`Logged in as ${email}`);
+    loginModal.style.display = 'none';
+    e.target.reset();
+  });
+
+  document.getElementById('signupForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = e.target.signupName.value.trim();
+    const email = e.target.signupEmail.value.trim();
+    const password = e.target.signupPassword.value.trim();
+
+    if (!name || !email || !password) {
+      alert('Please fill in all fields.');
+      return;
+    }
+
+    if (password.length < 6) {
+      alert('Password must be at least 6 characters.');
+      return;
+    }
+
+    // Simulate signup success
+    alert(`Account created for ${name} (${email})`);
+    signupModal.style.display = 'none';
+    e.target.reset();
+  });
+  </script>
+  <script>
+  // Demo modal elements
+const demoModal = document.getElementById('demoModal');
+const closeDemoBtn = document.getElementById('closeDemo');
+
+// Start Free modal elements
+const startFreeModal = document.getElementById('startFreeModal');
+const closeStartFreeBtn = document.getElementById('closeStartFree');
+const startFreeForm = document.getElementById('startFreeForm');
+
+// Buttons to open modals (adjust selectors if needed)
+const watchDemoBtn = document.querySelector('.hero-buttons .btn-outline');
+const getStartedBtn = document.querySelector('.hero-buttons .btn-primary');
+
+// Open modals
+watchDemoBtn.addEventListener('click', () => {
+  demoModal.style.display = 'flex';
+});
+
+getStartedBtn.addEventListener('click', () => {
+  startFreeModal.style.display = 'flex';
+});
+
+// Close modals
+closeDemoBtn.addEventListener('click', () => {
+  demoModal.style.display = 'none';
+  // Stop video playback by resetting src
+  const iframe = demoModal.querySelector('iframe');
+  iframe.src = iframe.src;
+});
+
+closeStartFreeBtn.addEventListener('click', () => {
+  startFreeModal.style.display = 'none';
+});
+
+// Close modals when clicking outside modal content
+window.addEventListener('click', (e) => {
+  if (e.target === demoModal) {
+    demoModal.style.display = 'none';
+    const iframe = demoModal.querySelector('iframe');
+    iframe.src = iframe.src;
+  }
+  if (e.target === startFreeModal) {
+    startFreeModal.style.display = 'none';
+  }
+});
+
+// Handle Get Started Free form submission
+startFreeForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = e.target.startName.value.trim();
+  const email = e.target.startEmail.value.trim();
+  const password = e.target.startPassword.value.trim();
+
+  if (!name || !email || !password) {
+    alert('Please fill in all fields.');
+    return;
+  }
+
+  if (password.length < 6) {
+    alert('Password must be at least 6 characters.');
+    return;
+  }
+
+  alert(`Welcome, ${name}! Your free account has been created.`);
+  startFreeModal.style.display = 'none';
+  e.target.reset();
+});
+</script>
+<!-- Watch Demo Modal -->
+<div id="demoModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:1000; justify-content:center; align-items:center;">
+  <div style="background:#000; padding:1rem; border-radius:8px; width:90%; max-width:800px; position:relative; box-shadow:0 4px 12px rgba(0,0,0,0.7);">
+    <button id="closeDemo" style="position:absolute; top:10px; right:10px; background:none; border:none; font-size:2rem; cursor:pointer; color:#fff;">&times;</button>
+    <iframe width="100%" height="450" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Demo Video" frameborder="0" allowfullscreen></iframe>
+  </div>
+</div>
+
+<!-- Get Started Free Modal (Signup Form) -->
+<div id="startFreeModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000; justify-content:center; align-items:center;">
+  <div style="background:#fff; padding:2rem; border-radius:8px; width:320px; position:relative; box-shadow:0 4px 12px rgba(0,0,0,0.3);">
+    <h2 style="margin-bottom:1rem;">Get Started Free</h2>
+    <form id="startFreeForm">
+      <label for="startName">Full Name</label><br>
+      <input type="text" id="startName" name="startName" required style="width:100%; padding:0.5rem; margin-bottom:1rem; border:1px solid #ccc; border-radius:4px;"><br>
+      <label for="startEmail">Email</label><br>
+      <input type="email" id="startEmail" name="startEmail" required style="width:100%; padding:0.5rem; margin-bottom:1rem; border:1px solid #ccc; border-radius:4px;"><br>
+      <label for="startPassword">Password</label><br>
+      <input type="password" id="startPassword" name="startPassword" required minlength="6" style="width:100%; padding:0.5rem; margin-bottom:1rem; border:1px solid #ccc; border-radius:4px;"><br>
+      <button type="submit" style="width:100%; padding:0.75rem; background:#4a6fa5; color:#fff; border:none; border-radius:4px; font-weight:bold; cursor:pointer;">Sign Up</button>
+    </form>
+    <button id="closeStartFree" style="position:absolute; top:10px; right:10px; background:none; border:none; font-size:1.5rem; cursor:pointer; color:#666;">&times;</button>
+  </div>
+</div>
+</body>
+</html>
